@@ -1,0 +1,36 @@
+[project]
+name = "research-agent"
+version = "0.1.0"
+description = "From-scratch AI research agent using Moonshot Kimi and a custom tool loop."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "google-genai>=1.13.0",
+  "requests>=2.32.0",
+  "beautifulsoup4>=4.13.0",
+  "pydantic>=2.8.0",
+  "python-dotenv>=1.0.1",
+  "rich>=14.0.0",
+  "tenacity>=9.0.0",
+  "fastapi>=0.116.0",
+  "uvicorn>=0.35.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-mock>=3.14.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+exclude = ["tests*", "logs*", "outputs*"]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
